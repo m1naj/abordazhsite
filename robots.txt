@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /api.php
+Disallow: /config.php
+Disallow: /router.php
+Disallow: /.env
+Disallow: /abordazh-data/

@@ -1,5 +1,6 @@
 /* ============ АДМИН-ПАНЕЛЬ ============ */
 .admin-wrap{min-height:100svh;padding:8rem 0 4rem}
+.admin-home{padding:.5rem 1rem}
 
 /* Вход */
 .login-card{max-width:460px;margin:0 auto;background:var(--noise),linear-gradient(#efe0b8,#e0cb9a);color:var(--ink);
@@ -12,6 +13,7 @@
 .login-card input{width:100%;background:#ffffff59;border:none;border-bottom:2px dashed #8a6428;padding:.5rem .2rem;
   font-family:'Caveat',cursive;font-size:1.5rem;color:var(--ink);outline:none}
 .login-card input:focus{border-bottom-style:solid;border-color:var(--red)}
+.login-submit{margin-top:1.1rem;width:100%}
 .login-err{display:none;margin-top:.8rem;color:var(--red);font-weight:700;font-size:1rem}
 .login-err.show{display:block}
 
@@ -42,4 +44,27 @@ tbody tr.done{opacity:.62}
 @media (max-width:640px){
   .stats-row{grid-template-columns:1fr}
   .panel-head{flex-direction:column;align-items:flex-start}
-}
+}/* Акции в админке */
+.admin-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:2.2rem 0 1.6rem}
+.admin-subtitle{font-size:1.55rem;color:var(--parchment);margin:0}
+.admin-subnote{color:#9fb6c4;margin-top:.35rem;font-size:1rem;max-width:760px}
+.promos-head{align-items:flex-start}
+.promo-form{background:#0c2231;border:2px solid var(--gold-dim);border-radius:12px;padding:1.4rem;margin:0 0 1.4rem;box-shadow:0 16px 40px #00000055}
+.promo-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.promo-field label{display:block;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.promo-field input,.promo-field textarea{width:100%;background:#081722;border:1px solid #2a5670;border-radius:8px;padding:.7rem .8rem;color:var(--parchment);font:inherit;outline:none}
+.promo-field input:focus,.promo-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d8a53122}
+.promo-field textarea{resize:vertical;min-height:100px}
+.promo-field-wide{grid-column:span 2}
+.promo-check-wrap{display:flex;align-items:end;padding-bottom:.4rem}
+.promo-check{display:inline-flex;gap:.7rem;align-items:center;color:var(--parchment);cursor:pointer}
+.promo-check input{width:20px;height:20px;accent-color:#d8a531}
+.promo-form-actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.promo-form-actions .btn{padding:.65rem 1rem;font-size:1rem;box-shadow:0 3px 0 #6b4a12}
+.promo-form-status{min-height:1.2em;color:#9fb6c4;font-size:.98rem}
+.promo-form-status.err{color:#ffb0a8}
+.promo-form-status.ok{color:#aee3bf}
+.promo-price-cell{white-space:nowrap}
+.promo-old-admin{color:#8fa8b6;text-decoration:line-through;margin-left:.45rem;font-size:.92em}
+@media (max-width:960px){.promo-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promo-field-wide{grid-column:span 2}}
+@media (max-width:640px){.promo-form-grid{grid-template-columns:1fr}.promo-field-wide{grid-column:auto}.promo-check-wrap{padding-bottom:0}}

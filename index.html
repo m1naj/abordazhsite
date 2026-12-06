@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'">
 <title>Мастерская Рекламы «Абордаж» — Плывём к успеху с яркой рекламой!</title>
 <meta name="description" content="Мастерская Рекламы «Абордаж» — Плывём к успеху с яркой рекламой!">
 <link rel="icon" href="img/logo.png">
@@ -26,12 +28,13 @@
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="#home">Главная</a></li>
+      <li><a href="#promos">Акции</a></li>
       <li><a href="#portfolio">Портфолио</a></li>
       <li><a href="#services">Услуги</a></li>
       <li><a href="#about">О&nbsp;нас</a></li>
       <li><a href="#reviews">Отзывы</a></li>
       <li><a href="#contacts">Контакты</a></li>
-      <li class="menu-cta"><a href="#services">⚓&nbsp;Заказать</a></li>
+      <li class="menu-cta"><a href="#contacts">⚓&nbsp;Заказать</a></li>
     </ul>
   </nav>
 </header>
@@ -57,10 +60,11 @@
     </g>
   </svg>
   <div class="hero-inner container">
+    <h1 class="sr-only">Мастерская рекламы «Абордаж» — световые вывески, неон и баннеры в Новосибирске</h1>
     <div class="hero-copy">
       <div class="hero-over">☠&nbsp;Мастерская рекламы&nbsp;☠</div>
       <div class="hero-logo">
-        <img src="img/logo.png" alt="Эмблема мастерской «Абордаж»: череп в пиратской шляпе с инструментами">
+        <img src="img/logo.png" alt="Эмблема мастерской «Абордаж»: череп в пиратской шляпе с инструментами" fetchpriority="high">
       </div>
       <p class="hero-slogan">«На всех парусах с яркой рекламой!»</p>
       <p class="lead">Берём на абордаж серые фасады и превращаем их в маяки, что ведут клиентов прямо к вашему причалу. Вывески, неон, баннеры — под любым штормом и на любом море.</p>
@@ -92,6 +96,22 @@
   </div>
 </div>
 
+<!-- АКЦИИ -->
+<section class="promos" id="promos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="overline">трофеи по выгодной цене</span>
+      <h2>Акции и спецпредложения</h2>
+      <div class="orn"><span></span>☠<span></span></div>
+      <p class="promo-lead">Ловите попутный ветер: горячие предложения на рекламу, монтаж и дизайн. Успевайте, пока акция не ушла в море!</p>
+    </div>
+    <div class="promo-grid" id="promoGrid" aria-live="polite"></div>
+    <div class="promo-cta reveal">
+      <a class="btn" href="#contacts">⚓ Забрать выгоду</a>
+    </div>
+  </div>
+</section>
+
 <!-- ПОРТФОЛИО -->
 <section class="portfolio" id="portfolio">
   <div class="container">
@@ -102,49 +122,49 @@
       <a href="https://vk.ru/rekonis">Жми и увидишь плоды наших походов<br>И тех, чье доверие мы заслужили</a>
     </div>
     <div class="works">
-      <a href="https://vk.ru/album-48118877_310527486" target="_blank" class="work reveal">
+      <a href="https://vk.ru/album-48118877_310527486" target="_blank" rel="noopener noreferrer" class="work reveal">
         <span class="tag">Неон</span>
         <div class="scene scene-brick"><div class="sign neon-pink">Кофейня<br>«Летучий Голландец»</div></div>
         <div class="work-cap"><h3>Операция «Призрак в неоне»</h3><p>Неоновая вывеска для кофейни. Светится призрачным розовым — прохожие сворачивают, как заколдованные.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527465" target="_blank" class="work reveal d1">
+      <a href="https://vk.ru/album-48118877_310527465" target="_blank" rel="noopener noreferrer" class="work reveal d1">
         <span class="tag">Световые буквы</span>
         <div class="scene scene-wood"><div class="sign sign-letters">ТАВЕРНА</div></div>
         <div class="work-cap"><h3>«Золото для Таверны»</h3><p>Объёмные световые буквы для таверны «Семь Футов». Видно с другой стороны гавани.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527505" target="_blank" class="work reveal d2">
+      <a href="https://vk.ru/album-48118877_310527505" target="_blank" rel="noopener noreferrer" class="work reveal d2">
         <span class="tag">Световой короб</span>
         <div class="scene scene-night"><div class="sign lightbox">✚ АПТЕКА<small>МАЯК ЗДОРОВЬЯ · 24</small></div></div>
         <div class="work-cap"><h3>«Маяк здоровья»</h3><p>Лайтбокс для круглосуточной аптеки: спасает в ночном море простуды и кашля.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527565" target="_blank" class="work reveal">
+      <a href="https://vk.ru/album-48118877_310527565" target="_blank" rel="noopener noreferrer" class="work reveal">
         <span class="tag">Баннер</span>
         <div class="scene scene-night"><div class="sign banner-sign">АКЦИЯ! СУПЕРЦЕНЫ<br>из бухты сокровищ</div></div>
         <div class="work-cap"><h3>«Парус скидок»</h3><p>Баннер для «Абордаж-Маркета». Натянули за один прилив!</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527596" target="_blank" class="work reveal d1">
+      <a href="https://vk.ru/album-48118877_310527596" target="_blank" rel="noopener noreferrer" class="work reveal d1">
         <span class="tag">Наклейки</span>
         <div class="scene scene-brick"><div class="sign sticker">ПИЦЦА<br>«ЧЁРНАЯ МЕТКА»</div></div>
         <div class="work-cap"><h3>«Метка пиццерии»</h3><p>Серия наклеек и табличка для пиццерии: клеится намертво, как слава о вкусной пицце.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527640" target="_blank" class="work reveal d2">
+      <a href="https://vk.ru/album-48118877_310527640" target="_blank" rel="noopener noreferrer" class="work reveal d2">
         <span class="tag">Реконструкция</span>
-        <img class="srv-img-compare" src="img/repair-compare.jpg" alt="Ремонт и реконструкция вывесок: до и после">
+        <img class="srv-img-compare" loading="lazy" decoding="async" src="img/repair-compare.jpg" alt="Ремонт и реконструкция вывесок: до и после">
         <div class="work-cap"><h3>«Сокровища Дублона»</h3><p>Отремонтировали собственную вывеску до золотого блеска — и берёмся за любые другие. После нас они сияют, как свежий улов дублонов!</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310527526" target="_blank" class="work reveal d2">
+      <a href="https://vk.ru/album-48118877_310527526" target="_blank" rel="noopener noreferrer" class="work reveal d2">
         <span class="tag">Таблички</span>
-        <img class="srv-img-compare" src="img/signs.jpg" alt="Таблички">
+        <img class="srv-img-compare" loading="lazy" decoding="async" src="img/signs.jpg" alt="Таблички">
         <div class="work-cap"><h3>«Компас для офисного лабиринта»</h3><p>Комплект навигационных табличек для бизнес-центра «Морской Волк». Теперь ни один клиент не заблудится в коридорах, как в тумане.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310567511" target="_blank" class="work reveal d2">
+      <a href="https://vk.ru/album-48118877_310567511" target="_blank" rel="noopener noreferrer" class="work reveal d2">
         <span class="tag">Псевдообъёмные буквы</span>
-        <img class="srv-img-compare" src="img/pseudo-volume-letters.jpg" alt="Псевдообъёмные буквы">
+        <img class="srv-img-compare" loading="lazy" decoding="async" src="img/pseudo-volume-letters.jpg" alt="Псевдообъёмные буквы">
         <div class="work-cap"><h3>«Иллюзия для бара «Чёрная Метка»</h3><p>Вывеска с эффектом 3D, но без лишнего веса. Буквы кажутся объёмными благодаря игре света и тени, но на самом деле плоские — легче монтировать, дешевле производство.</p></div>
       </a>
-      <a href="https://vk.ru/album-48118877_310612294" target="_blank" class="work reveal d2">
+      <a href="https://vk.ru/album-48118877_310612294" target="_blank" rel="noopener noreferrer" class="work reveal d2">
         <span class="tag">Нестандартные конструкции</span>
-        <img class="srv-img-compare" src="img/notstanddsg.jpg" alt="Нестандартные конструкции">
+        <img class="srv-img-compare" loading="lazy" decoding="async" src="img/notstanddsg.jpg" alt="Нестандартные конструкции">
         <div class="work-cap"><h3>«Авангард для галереи «Шторм»</h3><p>Геометрическая конструкция из металла и неона для современной арт-галереи. Треугольники, пересекающиеся линии, холодный синий и огненный красный — вывеска сама по себе произведение искусства.</p></div>
       </a>
     </div>
@@ -210,7 +230,7 @@
     <div class="team">
       <div class="mate reveal">
         <div class="avatar-wrapper">
-          <img src="/img/captain_avatar.jpg" alt="Владимир Сергеевич" class="avatar-img">
+          <img loading="lazy" decoding="async" src="/img/captain_avatar.jpg" alt="Владимир Сергеевич" class="avatar-img">
         </div>
         <h4>Владимир Сергеевич</h4>
         <div class="role">Директор, капитан мастерской</div>
@@ -218,7 +238,7 @@
       </div>
       <div class="mate reveal d1">
         <div class="avatar-wrapper">
-          <img src="/img/installer_avatar.jpg" alt="Марк Андреевич" class="avatar-img">
+          <img loading="lazy" decoding="async" src="/img/installer_avatar.jpg" alt="Марк Андреевич" class="avatar-img">
         </div>
         <h4>Марк<br>Андреевич</h4>
         <div class="role">Боцман монтажных работ</div>
@@ -226,7 +246,7 @@
       </div>
       <div class="mate reveal d2">
         <div class="avatar-wrapper">
-          <img src="/img/designer_avatar.png" alt="Красотка Лилия" class="avatar-img">
+          <img loading="lazy" decoding="async" src="/img/designer_avatar.png" alt="Красотка Лилия" class="avatar-img">
         </div>
         <h4>Красотка<br>Лилия</h4>
         <div class="role">Штурман-дизайнер</div>
@@ -234,7 +254,7 @@
       </div>
       <div class="mate reveal d3">
         <div class="avatar-wrapper">
-          <img src="/img/client_master_avatar.jpg" alt="Вольдемар" class="avatar-img">
+          <img loading="lazy" decoding="async" src="/img/client_master_avatar.jpg" alt="Вольдемар" class="avatar-img">
         </div>
         <h4>Вольдемар</h4>
         <div class="role">Столоначальник по работе с клиентами</div>
@@ -262,7 +282,7 @@
       <blockquote class="note reveal d3">Демонтировали старую вывеску аккуратно, как корабельный лекарь. Ни одной царапины на фасаде!
         <span class="who">— <b>ТЦ «Пиратская Гавань»</b>, управляющий</span></blockquote>
     </div>
-    <a class="reviews-more btn" href="https://go.2gis.com/EZPWv" target="_blank">Посмотреть больше отзывов на 2ГИС</a>
+    <a class="reviews-more btn" href="https://go.2gis.com/EZPWv" target="_blank" rel="noopener noreferrer">Посмотреть больше отзывов на 2ГИС</a>
   </div>
 </section>
 
@@ -290,26 +310,29 @@
         <form class="con-form" id="conForm" novalidate>
           <h3>Передать весть команде</h3>
           <label for="fName">Ваше имя, капитан</label>
-          <input id="fName" type="text" placeholder="Например, Джек Воробьёв" required>
+          <input id="fName" type="text" autocomplete="name" placeholder="Например, Джек Воробьёв" required>
           <label for="fTel">Как передать ответ</label>
-          <input id="fTel" type="text" placeholder="Телефон или email" required>
+          <input id="fTel" type="text" autocomplete="tel" placeholder="Телефон или email" required>
           <label for="fMsg">Что за вывеска вам снится?</label>
           <textarea id="fMsg" placeholder="Расскажите о задаче — от неона до баннера…"></textarea>
+          <div class="hp-field" aria-hidden="true">
+            <label for="fWebsite">Оставьте это поле пустым</label>
+            <input id="fWebsite" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <button class="btn" type="submit">🕊 Отправить голубя</button>
+          <div class="form-err" id="formErr" role="status" aria-live="polite"></div>
           <div class="form-row">
             <a class="btn call-btn" href="tel:+79139159276">📞 Позвонить</a>
-            <a class="btn max-btn" href="https://max.ru/u/f9LHodD0cOK0aYjCfbi1I8bye8I8vMTCLWX0gStcBY5Y8cixaAjOOzS6jrA" target="_blank" rel="noopener"
+            <a class="btn max-btn" href="https://max.ru/u/f9LHodD0cOK0aYjCfbi1I8bye8I8vMTCLWX0gStcBY5Y8cixaAjOOzS6jrA" target="_blank" rel="noopener noreferrer"
               aria-label="Написать в MAX" title="Написать в MAX">
-              <span class="max-ico"><img src="img/max.png" alt=""></span>
+              <span class="max-ico"><img src="img/max.png" alt="" loading="lazy" decoding="async"></span>
             </a>
-            </a>
-            <a class="btn max-btn" href="https://t.me/rekonis" target="_blank" rel="noopener"
+            <a class="btn max-btn" href="https://t.me/rekonis" target="_blank" rel="noopener noreferrer"
               aria-label="Написать в Telegram" title="Написать в Telegram">
-              <span class="max-ico"><img src="img/tg.png" alt=""></span>
-            </a>
+              <span class="max-ico"><img src="img/tg.png" alt="" loading="lazy" decoding="async"></span>
             </a>
           </div>
-          <div class="form-ok" id="formOk">Голубь выпущен! Весть записана в судовой журнал — ответим в течение одного прилива. ⚓</div>
+          <div class="form-ok" id="formOk" role="status" aria-live="polite">Голубь выпущен! Весть записана в судовой журнал — ответим в течение одного прилива. ⚓</div>
         </form>
       </div>
       <div class="map-wrap reveal d1">
@@ -344,9 +367,10 @@
             <path d="M-16 8Q0 16 16 8L12 4H-12Z"/><rect x="-1" y="-14" width="2" height="18"/><path d="M1-12c8 2 10 9 9 15-3-2-6-3-9-3z"/>
           </g>
         </svg>
-        <div style="text-align: center; padding: 1.5rem;">
-          <a href="https://2gis.ru/novosibirsk/gallery/geo/70000001020378187/photoId/30258560269047351" 
-            target="_blank" 
+        <div class="map-action">
+          <a href="https://2gis.ru/novosibirsk/gallery/geo/70000001020378187/photoId/30258560269047351"
+            target="_blank"
+            rel="noopener noreferrer"
             class="btn-map-route">
               🧭 Как нас найти
           </a>
@@ -362,7 +386,7 @@
   <div class="container">
     <div class="foot-grid">
       <div>
-        <h4 class="latin" style="font-size:1.6rem">ABORDAZH</h4>
+        <h4 class="latin foot-brand">ABORDAZH</h4>
         <p>Мастерская рекламы «Абордаж». Под флагом яркой рекламы с 2000 года. Плывём к успеху — и берём ваш фасад на абордаж!</p>
       </div>
       <div>
@@ -372,7 +396,7 @@
           <li><a href="#services">Услуги</a></li>
           <li><a href="#portfolio">Портфолио</a></li>
           <li><a href="#reviews">Отзывы</a></li>
-          <li><a href="#blog">Блог</a></li>
+          <li><a href="#contacts">Контакты</a></li>
         </ul>
       </div>
       <div>
@@ -380,17 +404,17 @@
         <ul>
           <li><a href="tel:+79139159276">+7-(913)-915-92-76</a></li>
           <li><a href="mailto:rekonis2@yandex.ru">rekonis2@yandex.ru</a></li>
-          <li><p><a target="_blank" rel="noopener"  href="https://2gis.ru/novosibirsk/firm/70000001020378187">г. Новосибирск, Доватора 11, ТЦ «Автоград», павильон 2-55</a></p></li>
+          <li><p><a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/novosibirsk/firm/70000001020378187">г. Новосибирск, Доватора 11, ТЦ «Автоград», павильон 2-55</a></p></li>
           <li><a href="https://vk.ru/rekonis">Мы в Вконтакте</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">© <span id="year">2026</span> Мастерская Рекламы «Абордаж». Все сокровища защищены. · <span class="latin">YO-HO-HO</span> · <a href="admin.html" class="admin-mini">⚙ Капитанская рубка</a></div>
+    <div class="foot-bottom">© <span id="year">2026</span> Мастерская Рекламы «Абордаж». Все сокровища защищены. · <span class="latin">YO-HO-HO</span></div>
   </div>
 </footer>
 
 <button id="toTop" aria-label="Наверх" title="Поднять якорь!">⚓</button>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
