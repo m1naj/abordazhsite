@@ -158,27 +158,21 @@
       const data = await res.json();
       if (!data.ok) throw new Error();
       const promos = Array.isArray(data.promos) ? data.promos : [];
-      if (!promos.length) {
-        promoGrid.innerHTML = '<div class="promo-empty reveal in">Сейчас акций на горизонте нет — но вы можете написать нам, и мы подберём выгодное предложение.</div>';
+      const p = promos[0];
+      if (!p || !p.image) {
+        promoGrid.innerHTML = '<div class="promo-empty reveal in">Скоро здесь появится выгодное предложение. Следите за новостями!</div>';
         return;
       }
-      promoGrid.innerHTML = promos.map((p) => {
-        const badge = p.badge ? `<div class="promo-badge">${escHtml(p.badge)}</div>` : '';
-        const oldPrice = p.old_price ? `<span class="promo-old">${escHtml(p.old_price)}</span>` : '';
-        const price = p.price ? `<span class="promo-price">${escHtml(p.price)}</span>` : '';
-        const prices = (price || oldPrice) ? `<div class="promo-prices">${price}${oldPrice}</div>` : '';
-        return `<article class="promo-card reveal in" data-promo-title="${escHtml(p.title)}">
-          ${badge}
-          <h3>${escHtml(p.title)}</h3>
-          <p>${escHtml(p.description)}</p>
-          ${prices}
-          <div class="promo-action"><button type="button" class="btn promo-order">⚓ Заказать по акции</button></div>
-          <div class="promo-mark" aria-hidden="true">☠</div>
-        </article>`;
-      }).join('');
-      bindPromoActions();
+      promoGrid.innerHTML = `<article class="promo-card promo-card-single reveal in" data-promo-title="Спец предложения">
+        <a class="promo-media promo-media-link" href="#contacts" aria-label="Перейти к заявке">
+          <img src="${escHtml(p.image)}" alt="Спец предложения от Абордаж" loading="lazy" decoding="async">
+        </a>
+        <div class="promo-action promo-action-center">
+          <a class="btn" href="#contacts">⚓ Забрать выгоду</a>
+        </div>
+      </article>`;
     } catch {
-      promoGrid.innerHTML = '<div class="promo-empty reveal in">Не удалось загрузить акции. Позвоните нам — расскажем о текущих предложениях.</div>';
+      promoGrid.innerHTML = '<div class="promo-empty reveal in">Не удалось загрузить предложение. Позвоните нам — расскажем подробности.</div>';
     }
   };
 

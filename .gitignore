@@ -9,3 +9,7 @@ abordazh-data/
 Thumbs.db
 *.log
 *.tmp
+
+# Загруженные картинки акций
+img/promos/*
+!img/promos/.gitkeep

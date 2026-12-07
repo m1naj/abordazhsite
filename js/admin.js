@@ -11,8 +11,9 @@
 
   async function api(action, { method = 'GET', body = null } = {}) {
     const headers = {};
+    const isForm = (typeof FormData !== 'undefined') && body instanceof FormData;
     if (method !== 'GET') {
-      headers['Content-Type'] = 'application/json';
+      if (!isForm) headers['Content-Type'] = 'application/json';
       headers['X-CSRF-Token'] = state.csrf;
     }
     let response;
@@ -21,7 +22,7 @@
         method,
         headers,
         credentials: 'same-origin',
-        body: body === null ? undefined : JSON.stringify(body)
+        body: body === null ? undefined : (isForm ? body : JSON.stringify(body))
       });
     } catch {
       throw new Error('Нет связи с сервером');
@@ -95,19 +96,18 @@
     state.promos = Array.isArray(promos) ? promos : [];
     const tbody = $('promosBody');
     if (!state.promos.length) {
-      tbody.innerHTML = '<tr><td colspan="6" class="empty">Акций пока нет. Добавьте первую — и она появится на сайте.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="empty">Спец предложения пока не загружено. Добавьте картинку — и оно появится на сайте.</td></tr>';
       return;
     }
     tbody.innerHTML = state.promos.map((promo) => {
-      const oldPrice = promo.old_price ? `<span class="promo-old-admin">${esc(promo.old_price)}</span>` : '';
-      const price = (promo.price || promo.old_price)
-        ? `<span class="promo-price-cell">${esc(promo.price || '')}${oldPrice}</span>`
-        : '<span class="promo-price-cell">—</span>';
+      const img = promo.image
+        ? `<div class="promo-admin-thumb-wrap"><img class="promo-admin-thumb" src="${esc(promo.image)}" alt=""></div>`
+        : '<span class="admin-note">Нет картинки</span>';
       return `<tr class="${promo.is_active ? '' : 'done'}">
         <td>${esc(promo.sort_order)}</td>
-        <td><b>${esc(promo.title)}</b>${promo.badge ? `<div class="admin-note">${esc(promo.badge)}</div>` : ''}</td>
-        <td>${esc(promo.description)}</td>
-        <td>${price}</td>
+        <td><b>${esc(promo.title || 'Спец предложения')}</b></td>
+        <td>${esc(promo.description || '—')}</td>
+        <td>${img}</td>
         <td>${promoStatus(promo)}</td>
         <td class="acts">
           <button type="button" data-promo-act="edit" data-id="${esc(promo.id)}" title="Редактировать">✎</button>
@@ -129,28 +129,52 @@
     el.className = `promo-form-status ${type}`.trim();
   }
 
+  function setPromoPreview(src = '') {
+    const img = $('promoImagePreview');
+    const remove = $('promoRemoveImage');
+    if (!img) return;
+    if (src) {
+      img.src = src;
+      img.hidden = false;
+      if (remove) { remove.checked = false; remove.disabled = false; }
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+      if (remove) { remove.checked = false; remove.disabled = true; }
+    }
+  }
+
   function openPromoForm(promo = null) {
-    $('promoId').value = promo ? String(promo.id) : '';
-    $('promoTitle').value = promo?.title || '';
-    $('promoBadge').value = promo?.badge || '';
-    $('promoPrice').value = promo?.price || '';
-    $('promoOldPrice').value = promo?.old_price || '';
-    $('promoSort').value = String(promo?.sort_order ?? 0);
-    $('promoDesc').value = promo?.description || '';
-    $('promoActive').checked = promo ? Boolean(promo.is_active) : true;
-    setPromoStatus(promo ? 'Редактирование акции.' : 'Новая акция.', '');
+    const idEl = $('promoId');
+    if (!idEl || !$('promoForm')) {
+      console.error('Promo form elements not found. Проверьте, что загружены актуальные admin.html и js/admin.js');
+      alert('Форма не найдена. Обновите файлы admin.html и js/admin.js на хостинге (Ctrl+F5 после загрузки).');
+      return;
+    }
+    idEl.value = promo ? String(promo.id) : '';
+    const title = $('promoTitle'); if (title) title.value = promo?.title || 'Спец предложения';
+    const sort = $('promoSort'); if (sort) sort.value = String(promo?.sort_order ?? 0);
+    const desc = $('promoDesc'); if (desc) desc.value = promo?.description || '';
+    const active = $('promoActive'); if (active) active.checked = promo ? Boolean(promo.is_active) : true;
+    const img = $('promoImage'); if (img) img.value = '';
+    setPromoPreview(promo?.image || '');
+    setPromoStatus(promo ? 'Редактирование спец предложения.' : 'Новое спец предложение.', '');
     $('promoForm').hidden = false;
-    $('promoTitle').focus();
+    const focusEl = $('promoImage') || $('promoTitle');
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
     $('promoForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function closePromoForm() {
-    $('promoForm').reset();
-    $('promoId').value = '';
-    $('promoSort').value = '0';
-    $('promoActive').checked = true;
+    const form = $('promoForm');
+    if (form && typeof form.reset === 'function') form.reset();
+    const idEl = $('promoId'); if (idEl) idEl.value = '';
+    const sort = $('promoSort'); if (sort) sort.value = '0';
+    const active = $('promoActive'); if (active) active.checked = true;
+    const img = $('promoImage'); if (img) img.value = '';
+    setPromoPreview('');
     setPromoStatus();
-    $('promoForm').hidden = true;
+    if (form) form.hidden = true;
   }
 
   async function runAction(button, action) {
@@ -241,37 +265,91 @@
     });
   });
 
-  $('newPromoBtn').addEventListener('click', () => openPromoForm(null));
-  $('promoCancelBtn').addEventListener('click', closePromoForm);
+  const newPromoBtn = $('newPromoBtn');
+  if (newPromoBtn) newPromoBtn.addEventListener('click', () => openPromoForm(null));
+  const promoCancelBtn = $('promoCancelBtn');
+  if (promoCancelBtn) promoCancelBtn.addEventListener('click', closePromoForm);
 
-  $('promoForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const button = $('promoSaveBtn');
-    const payload = {
-      id: Number($('promoId').value || 0),
-      title: $('promoTitle').value.trim(),
-      badge: $('promoBadge').value.trim(),
-      price: $('promoPrice').value.trim(),
-      old_price: $('promoOldPrice').value.trim(),
-      sort_order: Number($('promoSort').value || 0),
-      description: $('promoDesc').value.trim(),
-      is_active: $('promoActive').checked
-    };
-
-    if (!payload.title || !payload.description) {
-      setPromoStatus('Заполните название и описание акции.', 'err');
+  const promoImageInput = $('promoImage');
+  if (promoImageInput) promoImageInput.addEventListener('change', () => {
+    const file = promoImageInput.files && promoImageInput.files[0];
+    if (!file) {
+      const idEl = $('promoId');
+      const current = state.promos.find((p) => Number(p.id) === Number((idEl && idEl.value) || 0));
+      setPromoPreview(current?.image || '');
       return;
     }
+    const reader = new FileReader();
+    reader.onload = () => setPromoPreview(String(reader.result || ''));
+    reader.readAsDataURL(file);
+  });
+
+  const promoRemove = $('promoRemoveImage');
+  if (promoRemove) promoRemove.addEventListener('change', () => {
+    if (promoRemove.checked && promoImageInput) promoImageInput.value = '';
+  });
+
+  const promoForm = $('promoForm');
+  if (!promoForm) {
+    console.error('promoForm not found in DOM');
+    return;
+  }
+  promoForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const button = $('promoSaveBtn');
+    const titleEl = $('promoTitle');
+    const descEl = $('promoDesc');
+    const imageEl = $('promoImage');
+    const idEl = $('promoId');
+    const activeEl = $('promoActive');
+    const removeEl = $('promoRemoveImage');
+    const sortEl = $('promoSort');
+    const title = (titleEl ? titleEl.value.trim() : '') || 'Спец предложения';
+    const description = (descEl ? descEl.value.trim() : '') || 'Спец предложения';
+    const imageFile = imageEl && imageEl.files && imageEl.files[0];
+    const currentId = idEl ? (idEl.value || '') : '';
+    const isNew = !/^[1-9]/.test(currentId);
+    if (isNew && !imageFile) {
+      setPromoStatus('Выберите картинку спецпредложения.', 'err');
+      return;
+    }
+    if (!isNew && removeEl && removeEl.checked && !imageFile) {
+      setPromoStatus('Нельзя убрать картинку без замены. Загрузите новую картинку.', 'err');
+      return;
+    }
+
+    const payload = new FormData();
+    payload.append('id', currentId || '0');
+    payload.append('title', title);
+    payload.append('badge', '');
+    payload.append('price', '');
+    payload.append('old_price', '');
+    payload.append('sort_order', (sortEl ? sortEl.value : '0') || '0');
+    payload.append('description', description);
+    payload.append('is_active', (activeEl ? activeEl.checked : true) ? '1' : '0');
+    payload.append('remove_image', (removeEl && removeEl.checked) ? '1' : '0');
+    if (imageFile) payload.append('image', imageFile);
 
     if (button.disabled) return;
     button.disabled = true;
     (async () => {
       setPromoStatus('Сохраняем…');
       try {
-        await api('save_promo', { method: 'POST', body: payload });
+        const isNew = !($('promoId').value || '').match(/^[1-9]/);
+        const res = await api('save_promo', { method: 'POST', body: payload });
         setPromoStatus('Акция сохранена.', 'ok');
         await renderPromos();
-        if (!payload.id) closePromoForm();
+        if (isNew) {
+          closePromoForm();
+        } else {
+          const saved = state.promos.find((p) => Number(p.id) === Number(res.id || $('promoId').value));
+          if (saved) {
+            $('promoId').value = String(saved.id);
+            setPromoPreview(saved.image || '');
+            $('promoImage').value = '';
+            $('promoRemoveImage').checked = false;
+          }
+        }
       } catch (err) {
         setPromoStatus(err.message || 'Не удалось сохранить акцию.', 'err');
       } finally {

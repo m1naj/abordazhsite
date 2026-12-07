@@ -356,3 +356,27 @@ footer{background:var(--sea-950);border-top:6px solid transparent;
 .promo-cta{margin-top:2.2rem;text-align:center}
 @media (max-width:960px){.promo-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.promo-grid{grid-template-columns:1fr}.promo-card h3{padding-right:0}.promo-badge{right:12px;max-width:75%}}
+/* promo image */
+.promo-media{margin:-.2rem -.1rem 1rem;border-radius:6px;overflow:hidden;border:2px solid #8a642866;box-shadow:0 8px 20px #00000025;background:#d8c79a}
+.promo-media img{display:block;width:100%;height:220px;object-fit:cover}
+.promo-image-tools{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.7rem}
+.promo-image-preview{width:140px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #2a5670;background:#081722}
+.promo-remove-image{font-size:.95rem}
+.promo-image-note{margin-top:.45rem}
+.promo-admin-thumb-wrap{margin-bottom:.45rem}
+.promo-admin-thumb{width:72px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #2a5670;display:block;background:#081722}
+.promo-field input[type=file]{padding:.55rem;background:#081722;color:var(--parchment)}
+@media (max-width:640px){.promo-media img{height:190px}}
+/* single special offer */
+.promo-grid{grid-template-columns:1fr}
+.promo-card-single{max-width:980px;margin:0 auto;padding:1rem;background:var(--noise),linear-gradient(#efe0b8,#e0cb9a)}
+.promo-card-single::before{height:6px}
+.promo-media-link{display:block;margin:0;border-radius:8px;overflow:hidden;border:2px solid #8a642866;box-shadow:0 10px 28px #00000030}
+.promo-media-link img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#d8c79a}
+.promo-action-center{margin-top:1.2rem;display:flex;justify-content:center}
+.promo-action-center .btn{width:auto;min-width:260px;text-align:center}
+.promo-empty{max-width:980px;margin:0 auto}
+@media (max-width:640px){.promo-action-center .btn{width:100%;min-width:0}.promo-media-link img{max-height:none}}
+.con-info-below{margin-top:2.2rem}
+.con-info-below .con-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem;margin-bottom:0}
+@media (max-width:700px){.con-info-below .con-list{grid-template-columns:1fr}}

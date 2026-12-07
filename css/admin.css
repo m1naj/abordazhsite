@@ -68,3 +68,12 @@ tbody tr.done{opacity:.62}
 .promo-old-admin{color:#8fa8b6;text-decoration:line-through;margin-left:.45rem;font-size:.92em}
 @media (max-width:960px){.promo-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promo-field-wide{grid-column:span 2}}
 @media (max-width:640px){.promo-form-grid{grid-template-columns:1fr}.promo-field-wide{grid-column:auto}.promo-check-wrap{padding-bottom:0}}
+/* promo image admin */
+.promo-image-tools{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.7rem}
+.promo-image-preview{width:140px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #2a5670;background:#081722}
+.promo-remove-image{font-size:.95rem;letter-spacing:0;text-transform:none}
+.promo-image-note{margin-top:.45rem}
+.promo-admin-thumb-wrap{margin-bottom:.45rem}
+.promo-admin-thumb{width:72px;height:54px;object-fit:cover;border-radius:6px;border:1px solid #2a5670;display:block;background:#081722}
+.promo-field input[type=file]{padding:.55rem}
+.promo-image-preview-large{width:min(420px,100%);height:auto;max-height:320px;object-fit:contain;}
